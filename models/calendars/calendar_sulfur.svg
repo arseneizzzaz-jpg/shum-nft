@@ -1,0 +1,131 @@
+<svg xmlns="http://w3.org" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="gl_cal_sulfur" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#64748b" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#64748b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="board_cal_sulfur" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="paper_cal_sulfur" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="82%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="metal_cal_sulfur" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="45%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <pattern id="paperTex_cal_sulfur" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="6" r="0.8" fill="#94a3b8" fill-opacity="0.22"/>
+      <circle cx="16" cy="14" r="0.9" fill="#64748b" fill-opacity="0.18"/>
+      <circle cx="11" cy="21" r="0.7" fill="#94a3b8" fill-opacity="0.2"/>
+      <line x1="2" y1="18" x2="7" y2="17" stroke="#94a3b8" stroke-opacity="0.15" stroke-width="0.8"/>
+      <line x1="15" y1="4" x2="20" y2="6" stroke="#94a3b8" stroke-opacity="0.15" stroke-width="0.8"/>
+    </pattern>
+    <filter id="sh_cal_sulfur" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#000" flood-opacity="0.6"/>
+    </filter>
+    <filter id="leafSh_cal_sulfur" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <circle cx="256" cy="256" r="205" fill="url(#gl_cal_sulfur)"/>
+
+  <g filter="url(#sh_cal_sulfur)">
+    <path d="M 167 122 C 167 96, 181 96, 181 122" fill="none" stroke="#64748b" stroke-width="5.5" stroke-linecap="round"/><path d="M 195 122 C 195 96, 209 96, 209 122" fill="none" stroke="#64748b" stroke-width="5.5" stroke-linecap="round"/><path d="M 223 122 C 223 96, 237 96, 237 122" fill="none" stroke="#64748b" stroke-width="5.5" stroke-linecap="round"/><path d="M 251 122 C 251 96, 265 96, 265 122" fill="none" stroke="#64748b" stroke-width="5.5" stroke-linecap="round"/><path d="M 279 122 C 279 96, 293 96, 293 122" fill="none" stroke="#64748b" stroke-width="5.5" stroke-linecap="round"/><path d="M 307 122 C 307 96, 321 96, 321 122" fill="none" stroke="#64748b" stroke-width="5.5" stroke-linecap="round"/><path d="M 335 122 C 335 96, 349 96, 349 122" fill="none" stroke="#64748b" stroke-width="5.5" stroke-linecap="round"/>
+
+    <rect x="124" y="114" width="264" height="314" rx="22" fill="url(#board_cal_sulfur)" stroke="#0f172a" stroke-width="3.5"/>
+    <rect x="130" y="120" width="252" height="302" rx="18" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2"/>
+
+    <rect x="138" y="132" width="236" height="282" rx="14" fill="#cbd5e1" stroke="#0f172a" stroke-width="2.5"/>
+    <line x1="142" y1="406" x2="370" y2="406" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="142" y1="410" x2="370" y2="410" stroke="#64748b" stroke-width="1.5"/>
+
+    <g>
+      <rect x="138" y="126" width="236" height="276" rx="14" fill="url(#paper_cal_sulfur)" stroke="#0f172a" stroke-width="2.5"/>
+      <rect x="138" y="126" width="236" height="276" rx="14" fill="url(#paperTex_cal_sulfur)"/>
+      <path d="M 139 140 A 13 13 0 0 1 152 127 L 360 127 A 13 13 0 0 1 373 140 L 373 176 L 139 176 Z" fill="url(#board_cal_sulfur)"/>
+      <line x1="139" y1="176" x2="373" y2="176" stroke="#0f172a" stroke-width="2.5"/>
+      <line x1="148" y1="154" x2="364" y2="154" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 5"/>
+      <text x="256" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="13" fill="#334155" letter-spacing="0.8">11 НОЯБРЯ • РАСПРОДАЖА</text>
+      <text x="256" y="298" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="68" fill="#0f172a" letter-spacing="-1">11.11</text>
+      <g fill="#334155" opacity="0.22">
+        <rect x="164" y="324" width="32" height="18" rx="4"/><rect x="204" y="324" width="32" height="18" rx="4"/>
+        <rect x="244" y="324" width="32" height="18" rx="4"/><rect x="284" y="324" width="32" height="18" rx="4"/>
+        <rect x="324" y="324" width="24" height="18" rx="4"/>
+        <rect x="164" y="348" width="32" height="18" rx="4"/><rect x="204" y="348" width="32" height="18" rx="4"/>
+        <rect x="244" y="348" width="32" height="18" rx="4"/><rect x="284" y="348" width="32" height="18" rx="4"/>
+      </g>
+      <circle cx="336" cy="357" r="10" fill="#334155"/>
+      <circle cx="336" cy="357" r="4" fill="#ffffff"/>
+    </g>
+<g filter="url(#leafSh_cal_sulfur)">
+      <animateTransform attributeName="transform" type="translate"
+        values="0,0; 0,0; 14,195; 18,240; 18,240; 0,0; 0,0"
+        keyTimes="0; 0.14; 0.34; 0.42; 0.78; 0.93; 1"
+        calcMode="spline" keySplines="0 0 1 1; 0.3 0 0.7 1; 0.2 0 0.8 1; 0 0 1 1; 0.22 1 0.36 1; 0 0 1 1"
+        dur="7s" repeatCount="indefinite"/>
+      <animate attributeName="opacity"
+        values="1; 1; 1; 0; 0; 1; 1"
+        keyTimes="0; 0.14; 0.36; 0.43; 0.77; 0.86; 1"
+        dur="7s" repeatCount="indefinite"/>
+
+      <g>
+        <animateTransform attributeName="transform" type="rotate"
+          values="0 256 260; 0 256 260; 9 256 260; 12 256 260; 12 256 260; 0 256 260; 0 256 260"
+          keyTimes="0; 0.14; 0.34; 0.42; 0.78; 0.93; 1"
+          dur="7s" repeatCount="indefinite"/>
+
+        <rect x="138" y="126" width="236" height="276" rx="14" fill="url(#paper_cal_sulfur)" stroke="#0f172a" stroke-width="2.5"/>
+        <rect x="138" y="126" width="236" height="276" rx="14" fill="url(#paperTex_cal_sulfur)"/>
+
+        <path d="M 139 140 A 13 13 0 0 1 152 127 L 360 127 A 13 13 0 0 1 373 140 L 373 176 L 139 176 Z" fill="#334155"/>
+        <line x1="139" y1="176" x2="373" y2="176" stroke="#0f172a" stroke-width="2.5"/>
+        <line x1="148" y1="154" x2="364" y2="154" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 5"/>
+
+        <text x="256" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="13" fill="#64748b" letter-spacing="1">КОРЗИНА НАПОЛНЕНА</text>
+        <text x="256" y="296" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="68" fill="#1e293b" letter-spacing="-1">10.11</text>
+
+        <path d="M 334 402 L 374 362 L 374 388 A 14 14 0 0 1 360 402 Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+        <path d="M 334 402 L 374 362 L 338 366 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
+
+        <rect x="166" y="330" width="146" height="36" rx="8" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="239" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="13" fill="#64748b">ЖДЁМ СКИДКИ</text>
+      </g>
+    </g>
+
+    
+      <circle cx="172" cy="138" r="6.5" fill="#0f172a"/>
+      <path d="M 167 138 C 167 102, 181 102, 181 136" fill="none" stroke="url(#metal_cal_sulfur)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 169 134 C 169 106, 178 106, 178 132" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.8" stroke-linecap="round"/>
+    
+      <circle cx="200" cy="138" r="6.5" fill="#0f172a"/>
+      <path d="M 195 138 C 195 102, 209 102, 209 136" fill="none" stroke="url(#metal_cal_sulfur)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 197 134 C 197 106, 206 106, 206 132" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.8" stroke-linecap="round"/>
+    
+      <circle cx="228" cy="138" r="6.5" fill="#0f172a"/>
+      <path d="M 223 138 C 223 102, 237 102, 237 136" fill="none" stroke="url(#metal_cal_sulfur)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 225 134 C 225 106, 234 106, 234 132" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.8" stroke-linecap="round"/>
+    
+      <circle cx="256" cy="138" r="6.5" fill="#0f172a"/>
+      <path d="M 251 138 C 251 102, 265 102, 265 136" fill="none" stroke="url(#metal_cal_sulfur)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 253 134 C 253 106, 262 106, 262 132" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.8" stroke-linecap="round"/>
+    
+      <circle cx="284" cy="138" r="6.5" fill="#0f172a"/>
+      <path d="M 279 138 C 279 102, 293 102, 293 136" fill="none" stroke="url(#metal_cal_sulfur)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 281 134 C 281 106, 290 106, 290 132" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.8" stroke-linecap="round"/>
+    
+      <circle cx="312" cy="138" r="6.5" fill="#0f172a"/>
+      <path d="M 307 138 C 307 102, 321 102, 321 136" fill="none" stroke="url(#metal_cal_sulfur)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 309 134 C 309 106, 318 106, 318 132" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.8" stroke-linecap="round"/>
+    
+      <circle cx="340" cy="138" r="6.5" fill="#0f172a"/>
+      <path d="M 335 138 C 335 102, 349 102, 349 136" fill="none" stroke="url(#metal_cal_sulfur)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 337 134 C 337 106, 346 106, 346 132" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.8" stroke-linecap="round"/>
+    
+  </g>
+</svg>

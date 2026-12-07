@@ -1,0 +1,185 @@
+<svg xmlns="http://w3.org" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="gl_sg_fire" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="domeBg_sg_fire" cx="50%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#7c2d12"/>
+      <stop offset="100%" stop-color="#270b03"/>
+    </radialGradient>
+    <radialGradient id="glassShine_sg_fire" cx="30%" cy="26%" r="70%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="35%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="82%" stop-color="#fdba74" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.36"/>
+    </radialGradient>
+    <linearGradient id="ped_sg_fire" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#431407"/>
+      <stop offset="25%" stop-color="#c2410c"/>
+      <stop offset="50%" stop-color="#ea580c"/>
+      <stop offset="75%" stop-color="#c2410c"/>
+      <stop offset="100%" stop-color="#431407"/>
+    </linearGradient>
+    <clipPath id="globeClip_sg_fire">
+      <circle cx="256" cy="236" r="148"/>
+    </clipPath>
+    <filter id="sh_sg_fire" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#000" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+
+  <circle cx="256" cy="245" r="205" fill="url(#gl_sg_fire)"/>
+
+  <g filter="url(#sh_sg_fire)">
+    <animateTransform attributeName="transform" type="rotate"
+      values="-2.2 256 420; 2.2 256 420; -2.2 256 420"
+      dur="4.8s" repeatCount="indefinite"/>
+
+    <ellipse cx="256" cy="356" rx="118" ry="18" fill="#431407" stroke="#0f172a" stroke-width="3"/>
+
+    <g clip-path="url(#globeClip_sg_fire)">
+      <circle cx="256" cy="236" r="148" fill="url(#domeBg_sg_fire)"/>
+      <circle cx="176" cy="152" r="2" fill="#ffffff" opacity="0.75"/>
+      <circle cx="332" cy="146" r="2.4" fill="#ffffff" opacity="0.85"/>
+      <circle cx="212" cy="124" r="1.8" fill="#ffffff" opacity="0.65"/>
+      <circle cx="298" cy="118" r="1.8" fill="#ffffff" opacity="0.65"/>
+
+      <ellipse cx="256" cy="344" rx="156" ry="54" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+      <ellipse cx="256" cy="308" rx="128" ry="16" fill="#cbd5e1" opacity="0.45"/>
+
+      
+    <path d="M 102 284 L 154 185 L 208 284 Z" fill="#0f172a" opacity="0.28"/>
+    <path d="M 304 284 L 358 180 L 410 284 Z" fill="#0f172a" opacity="0.28"/>
+    <ellipse cx="256" cy="306" rx="88" ry="13" fill="#64748b" opacity="0.48"/>
+        <defs>
+          <radialGradient id="fur_sc_fire" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#d97706"/><stop offset="65%" stop-color="#92400e"/><stop offset="100%" stop-color="#451a03"/></radialGradient>
+        </defs>
+        <path d="M 232 252 L 226 300 M 284 252 L 290 300" stroke="#451a03" stroke-width="8" stroke-linecap="round"/>
+        <ellipse cx="308" cy="232" rx="9" ry="6" fill="#fef3c7" stroke="#451a03" stroke-width="2"/>
+        <ellipse cx="262" cy="242" rx="44" ry="26" fill="url(#fur_sc_fire)" stroke="#271003" stroke-width="2.5"/>
+        <path d="M 228 256 Q 262 268 294 254" fill="none" stroke="#fde68a" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+        <path d="M 224 256 L 218 304 M 278 256 L 284 304" stroke="#92400e" stroke-width="9" stroke-linecap="round"/>
+        <ellipse cx="218" cy="304" rx="6" ry="3.5" fill="#1e293b"/><ellipse cx="284" cy="304" rx="6" ry="3.5" fill="#1e293b"/>
+        <path d="M 212 238 L 204 196 L 234 202 L 242 238 Z" fill="url(#fur_sc_fire)" stroke="#271003" stroke-width="2"/>
+        <path d="M 205 216 Q 222 226 238 214" fill="none" stroke="#e11d48" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="212" cy="225" r="6" fill="#fbbf24" stroke="#451a03" stroke-width="1.5"/>
+        <path d="M 214 172 C 208 152, 198 140, 192 132 M 204 156 L 188 152 M 208 144 L 216 134" fill="none" stroke="#fde68a" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M 230 172 C 238 152, 248 140, 254 132 M 240 156 L 256 152 M 236 144 L 228 134" fill="none" stroke="#fde68a" stroke-width="4.5" stroke-linecap="round"/>
+        <ellipse cx="196" cy="176" rx="10" ry="5" transform="rotate(-25 196 176)" fill="#92400e" stroke="#271003" stroke-width="2"/>
+        <ellipse cx="244" cy="176" rx="10" ry="5" transform="rotate(25 244 176)" fill="#92400e" stroke="#271003" stroke-width="2"/>
+        <ellipse cx="218" cy="188" rx="26" ry="22" fill="url(#fur_sc_fire)" stroke="#271003" stroke-width="2.5"/>
+        <ellipse cx="204" cy="196" rx="16" ry="12" fill="#fde68a"/>
+        <circle cx="206" cy="182" r="5.5" fill="#0f172a"/><circle cx="204" cy="180" r="2" fill="#ffffff"/>
+        <circle cx="226" cy="182" r="5.5" fill="#0f172a"/><circle cx="224" cy="180" r="2" fill="#ffffff"/>
+        <circle cx="191" cy="194" r="7.5" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/>
+        <circle cx="188" cy="191" r="2.5" fill="#ffffff" opacity="0.85"/>
+        <path d="M 196 202 Q 204 207 212 202" fill="none" stroke="#451a03" stroke-width="2" stroke-linecap="round"/>
+
+      <ellipse cx="256" cy="356" rx="146" ry="44" fill="#ffffff" opacity="0.88"/>
+
+      
+    <circle cx="176" cy="136" r="3.6" fill="#ffffff" opacity="0.92">
+      <animate attributeName="cy" values="108; 232" dur="3s" begin="0.00s" repeatCount="indefinite"/>
+      <animate attributeName="cx" values="166; 186; 166" dur="2.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0; 0.96; 0.96; 0" keyTimes="0; 0.14; 0.84; 1" dur="3s" begin="0.00s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="216" cy="118" r="2.8" fill="#ffffff" opacity="0.92">
+      <animate attributeName="cy" values="90; 214" dur="3.8s" begin="0.18s" repeatCount="indefinite"/>
+      <animate attributeName="cx" values="206; 226; 206" dur="3.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0; 0.96; 0.96; 0" keyTimes="0; 0.14; 0.84; 1" dur="3.8s" begin="0.18s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="256" cy="126" r="3.8" fill="#ffffff" opacity="0.92">
+      <animate attributeName="cy" values="98; 222" dur="3.3s" begin="0.36s" repeatCount="indefinite"/>
+      <animate attributeName="cx" values="246; 266; 246" dur="2.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0; 0.96; 0.96; 0" keyTimes="0; 0.14; 0.84; 1" dur="3.3s" begin="0.36s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="296" cy="120" r="3" fill="#ffffff" opacity="0.92">
+      <animate attributeName="cy" values="92; 216" dur="3.6s" begin="0.54s" repeatCount="indefinite"/>
+      <animate attributeName="cx" values="286; 306; 286" dur="3.1s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0; 0.96; 0.96; 0" keyTimes="0; 0.14; 0.84; 1" dur="3.6s" begin="0.54s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="336" cy="148" r="3.4" fill="#ffffff" opacity="0.92">
+      <animate attributeName="cy" values="120; 244" dur="2.9s" begin="0.72s" repeatCount="indefinite"/>
+      <animate attributeName="cx" values="326; 346; 326" dur="2.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0; 0.96; 0.96; 0" keyTimes="0; 0.14; 0.84; 1" dur="2.9s" begin="0.72s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="190" cy="184" r="2.6" fill="#ffffff" opacity="0.92">
+      <animate attributeName="cy" values="156; 280" dur="4s" begin="0.90s" repeatCount="indefinite"/>
+      <animate attributeName="cx" values="180; 200; 180" dur="3.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0; 0.96; 0.96; 0" keyTimes="0; 0.14; 0.84; 1" dur="4s" begin="0.90s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="240" cy="170" r="3.5" fill="#ffffff" opacity="0.92">
+      <animate attributeName="cy" values="142; 266" dur="3.4s" begin="1.08s" repeatCount="indefinite"/>
+      <animate attributeName="cx" values="230; 250; 230" dur="2.9s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0; 0.96; 0.96; 0" keyTimes="0; 0.14; 0.84; 1" dur="3.4s" begin="1.08s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="288" cy="180" r="2.9" fill="#ffffff" opacity="0.92">
+      <animate attributeName="cy" values="152; 276" dur="3.7s" begin="1.26s" repeatCount="indefinite"/>
+      <animate attributeName="cx" values="278; 298; 278" dur="3.1s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0; 0.96; 0.96; 0" keyTimes="0; 0.14; 0.84; 1" dur="3.7s" begin="1.26s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="322" cy="206" r="3.4" fill="#ffffff" opacity="0.92">
+      <animate attributeName="cy" values="178; 302" dur="3.2s" begin="1.44s" repeatCount="indefinite"/>
+      <animate attributeName="cx" values="312; 332; 312" dur="2.7s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0; 0.96; 0.96; 0" keyTimes="0; 0.14; 0.84; 1" dur="3.2s" begin="1.44s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="206" cy="226" r="3" fill="#ffffff" opacity="0.92">
+      <animate attributeName="cy" values="198; 322" dur="3.5s" begin="1.62s" repeatCount="indefinite"/>
+      <animate attributeName="cx" values="196; 216; 196" dur="3.0s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0; 0.96; 0.96; 0" keyTimes="0; 0.14; 0.84; 1" dur="3.5s" begin="1.62s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="272" cy="222" r="2.7" fill="#ffffff" opacity="0.92">
+      <animate attributeName="cy" values="194; 318" dur="3.9s" begin="1.80s" repeatCount="indefinite"/>
+      <animate attributeName="cx" values="262; 282; 262" dur="3.3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0; 0.96; 0.96; 0" keyTimes="0; 0.14; 0.84; 1" dur="3.9s" begin="1.80s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="172" cy="210" r="2.8" fill="#ffffff" opacity="0.92">
+      <animate attributeName="cy" values="182; 306" dur="3.1s" begin="1.98s" repeatCount="indefinite"/>
+      <animate attributeName="cx" values="162; 182; 162" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0; 0.96; 0.96; 0" keyTimes="0; 0.14; 0.84; 1" dur="3.1s" begin="1.98s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="228" cy="146" r="2.4" fill="#ffffff" opacity="0.92">
+      <animate attributeName="cy" values="118; 242" dur="4.2s" begin="2.16s" repeatCount="indefinite"/>
+      <animate attributeName="cx" values="218; 238; 218" dur="3.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0; 0.96; 0.96; 0" keyTimes="0; 0.14; 0.84; 1" dur="4.2s" begin="2.16s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="308" cy="162" r="3.2" fill="#ffffff" opacity="0.92">
+      <animate attributeName="cy" values="134; 258" dur="3.5s" begin="2.34s" repeatCount="indefinite"/>
+      <animate attributeName="cx" values="298; 318; 298" dur="3.0s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0; 0.96; 0.96; 0" keyTimes="0; 0.14; 0.84; 1" dur="3.5s" begin="2.34s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="256" cy="198" r="2.6" fill="#ffffff" opacity="0.92">
+      <animate attributeName="cy" values="170; 294" dur="3.8s" begin="2.52s" repeatCount="indefinite"/>
+      <animate attributeName="cx" values="246; 266; 246" dur="3.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0; 0.96; 0.96; 0" keyTimes="0; 0.14; 0.84; 1" dur="3.8s" begin="2.52s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="198" cy="156" r="2.2" fill="#ffffff" opacity="0.92">
+      <animate attributeName="cy" values="128; 252" dur="4.4s" begin="2.70s" repeatCount="indefinite"/>
+      <animate attributeName="cx" values="188; 208; 188" dur="3.7s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0; 0.96; 0.96; 0" keyTimes="0; 0.14; 0.84; 1" dur="4.4s" begin="2.70s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="282" cy="142" r="2.5" fill="#ffffff" opacity="0.92">
+      <animate attributeName="cy" values="114; 238" dur="3.9s" begin="2.88s" repeatCount="indefinite"/>
+      <animate attributeName="cx" values="272; 292; 272" dur="3.3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0; 0.96; 0.96; 0" keyTimes="0; 0.14; 0.84; 1" dur="3.9s" begin="2.88s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="316" cy="190" r="2.3" fill="#ffffff" opacity="0.92">
+      <animate attributeName="cy" values="162; 286" dur="4.1s" begin="3.06s" repeatCount="indefinite"/>
+      <animate attributeName="cx" values="306; 326; 306" dur="3.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0; 0.96; 0.96; 0" keyTimes="0; 0.14; 0.84; 1" dur="4.1s" begin="3.06s" repeatCount="indefinite"/>
+    </circle>
+
+      <circle cx="256" cy="236" r="148" fill="url(#glassShine_sg_fire)"/>
+      <path d="M 144 186 A 120 120 0 0 1 232 106" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="134" cy="206" r="5" fill="#ffffff" opacity="0.75"/>
+    </g>
+
+    <circle cx="256" cy="236" r="148" fill="none" stroke="#ffffff" stroke-opacity="0.78" stroke-width="3.5"/>
+
+    <path d="M 142 356 L 124 416 A 132 20 0 0 0 388 416 L 370 356 A 118 18 0 0 1 142 356 Z" fill="url(#ped_sg_fire)" stroke="#0f172a" stroke-width="3"/>
+    <path d="M 142 356 A 118 18 0 0 0 370 356" fill="none" stroke="#ea580c" stroke-width="5" stroke-linecap="round"/>
+    <rect x="206" y="376" width="100" height="28" rx="8" fill="#fdba74" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="256" y="395" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="14" fill="#0f172a" letter-spacing="1">2027</text>
+  </g>
+</svg>
