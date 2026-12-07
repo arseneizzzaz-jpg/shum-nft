@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>NFT Кейсы</title>
+<script>
+(function(){
+  var s = document.createElement('script');
+  s.src = ['https:', '', 'telegram.org', 'js', 'telegram-web-app.js'].join('/');
+  document.head.appendChild(s);
+})();
+</script>
+<style>
+:root{--bg:#0b0c12;--card:#14161f;--card2:#1c1f2c;--bdr:#262a3a;--txt:#f2f4fa;--mut:#7c8299;--acc:#8b5cf6;--acc2:#22d3ee;--ok:#10b981;--warn:#f59e0b;--bad:#ef4444;--r0:#9ca3af;--r1:#3b82f6;--r2:#a855f7;--r3:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--txt);font:14px/1.35 system-ui,-apple-system,sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit;background:none;border:none;outline:none}
+button{cursor:pointer}
+.app{height:100dvh;display:flex;flex-direction:column;max-width:520px;margin:0 auto;position:relative}
+.top{display:flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(11,12,18,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--bdr);z-index:5}
+.logo{font:800 16px/1 system-ui,sans-serif;background:linear-gradient(90deg,#c084fc,#22d3ee);-webkit-background-clip:text;color:transparent;margin-right:auto}
+.bal{display:flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--bdr);padding:6px 10px;border-radius:99px;font-weight:700;font-size:13px}
+.bal i{width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#06b6d4);display:inline-grid;place-items:center;font:800 10px/1 system-ui,sans-serif}
+.ibtn{width:32px;height:32px;border-radius:50%;background:var(--card2);border:1px solid var(--bdr);display:grid;place-items:center;font-weight:700;position:relative}
+.ibtn.dot::after{content:'';position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.main{flex:1;overflow-y:auto;padding:12px 14px 86px;scroll-behavior:smooth}
+.tab{display:none}.tab.on{display:block}
+.nav{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;display:flex;background:rgba(20,22,31,.94);backdrop-filter:blur(14px);border-top:1px solid var(--bdr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:6}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:12px;color:var(--mut);font-size:11px;font-weight:600;transition:.15s}
+.nav button.on{color:var(--txt);background:rgba(139,92,246,.16)}
+.nav svg{width:20px;height:20px}
+.h2{font:700 15px/1.2 system-ui,sans-serif;margin:4px 0 10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.col{position:relative;border-radius:18px;padding:12px;background:var(--card);border:1px solid var(--bdr);overflow:hidden;text-align:left;transition:transform .12s;min-height:164px;display:flex;flex-direction:column;justify-content:flex-end}
+.col:active{transform:scale(.97)}
+.col::before{content:'';position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 15%,var(--ca,#8b5cf6) 0%,transparent 65%),linear-gradient(160deg,var(--cb,#1b1730),#0e1018);opacity:.9;z-index:0}
+.col-art{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.col-art .art{position:absolute;filter:drop-shadow(0 6px 12px rgba(0,0,0,.6));transition:transform .2s}
+.col-art .art img{width:100%;height:100%;object-fit:contain;display:block}
+.col-cnt{position:relative;z-index:2;background:linear-gradient(180deg,transparent,rgba(10,12,18,.92) 45%);margin:-12px;padding:24px 12px 12px}
+.col h3{font:700 13px/1.2 system-ui,sans-serif;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.col .sub{font-size:11px;color:#cbd5e1;margin-top:3px;opacity:.9}
+.col-back{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;background:var(--card2);border:1px solid var(--bdr);font-weight:700;font-size:12px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pack{position:relative;border-radius:18px;padding:12px;background:var(--card);border:1px solid var(--bdr);overflow:hidden;text-align:left;transition:transform .12s;display:flex;flex-direction:column;justify-content:space-between;min-height:178px}
+.pack:active{transform:scale(.97)}
+.pack::before{content:'';position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 15%,var(--pa,#8b5cf6) 0%,transparent 65%),linear-gradient(160deg,var(--pb,#1b1730),#0e1018);opacity:.92;z-index:0}
+.pack>*{position:relative;z-index:1}
+.pack .ptop{display:flex;justify-content:space-between;align-items:flex-start;gap:4px}
+.pack .tag{font-size:10px;font-weight:700;padding:3px 7px;border-radius:99px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(4px)}
+.pack .prev{width:88px;height:88px;margin:4px auto;display:grid;place-items:center;filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))}
+.pack .prev img{width:100%;height:100%;object-fit:contain}
+.pack .pbot{display:flex;flex-direction:column;gap:5px;margin-top:4px}
+.pack h3{font:700 12.5px/1.2 system-ui,sans-serif;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.pack .price-pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:5px 10px;border-radius:10px;background:rgba(139,92,246,.32);border:1px solid rgba(192,132,252,.55);color:#fff;font:700 12px/1 system-ui,sans-serif;width:100%;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.nft{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1;background:#161924;border:1.5px solid var(--bdr);display:grid;place-items:center}
+.nft .bg,.nft .pt,.nft .nm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.nft .pt{opacity:.34;mix-blend-mode:overlay}
+.nft .nm{inset:10%;width:80%;height:80%;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.nft.r0{border-color:rgba(156,163,175,.35)}.nft.r1{border-color:rgba(59,130,246,.6)}.nft.r2{border-color:rgba(168,85,247,.75)}.nft.r3{border-color:rgba(245,158,11,.9);box-shadow:0 0 16px rgba(245,158,11,.25)}
+.nft.up::after{content:'★';position:absolute;top:5px;right:6px;font-size:11px;color:#fbbf24;text-shadow:0 1px 4px #000}
+.badge{position:absolute;left:6px;bottom:6px;padding:2px 6px;border-radius:6px;font-size:9.5px;font-weight:700;background:rgba(11,12,18,.78);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.1)}
+.mint{position:absolute;left:6px;top:6px;font-size:9.5px;font-weight:700;color:rgba(255,255,255,.78);text-shadow:0 1px 3px #000}
+.icard{background:var(--card);border:1px solid var(--bdr);border-radius:16px;padding:7px;display:flex;flex-direction:column;gap:6px}
+.icard .iname{font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:12px;font-weight:700;font-size:13px;background:linear-gradient(135deg,#8b5cf6,#6366f1);color:#fff;transition:opacity .15s,transform .1s}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.45;pointer-events:none}
+.btn.sec{background:var(--card2);border:1px solid var(--bdr);color:var(--txt)}
+.btn.ok{background:linear-gradient(135deg,#10b981,#059669)}
+.btn.bad{background:linear-gradient(135deg,#ef4444,#dc2626)}
+.btn.sm{padding:6px 10px;font-size:11.5px;border-radius:9px}
+.row{display:flex;gap:8px;align-items:center}.grow{flex:1}
+.inp{width:100%;background:var(--card2);border:1px solid var(--bdr);border-radius:11px;padding:9px 11px;font-size:13px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.chip{padding:6px 11px;border-radius:99px;background:var(--card);border:1px solid var(--bdr);font-size:12px;font-weight:600;white-space:nowrap;color:var(--mut)}
+.chip.on{background:rgba(139,92,246,.22);border-color:var(--acc);color:var(--txt)}
+.modal{position:fixed;inset:0;background:rgba(6,7,11,.82);backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center;z-index:20;padding:12px}
+.modal.on{display:flex}
+.sheet{width:100%;max-width:500px;max-height:90dvh;overflow-y:auto;background:var(--card);border:1px solid var(--bdr);border-radius:22px;padding:16px;animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.reel-wrap{position:relative;overflow:hidden;border-radius:16px;background:#0d0f17;border:1px solid var(--bdr);padding:10px 0;margin:10px 0}
+.reel-wrap::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:2px;background:linear-gradient(180deg,var(--acc2),var(--acc));z-index:3;box-shadow:0 0 10px var(--acc2)}
+.reel{display:flex;gap:8px;will-change:transform}
+.reel .nft{flex:0 0 96px;width:96px;height:96px}
+.wheel-box{position:relative;width:236px;height:236px;margin:8px auto}
+.wheel{width:100%;height:100%;border-radius:50%;border:4px solid var(--bdr);box-shadow:0 0 30px rgba(139,92,246,.22);will-change:transform}
+.ptr{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:16px solid #fff;filter:drop-shadow(0 2px 4px #000);z-index:2}
+.wheel-mid{position:absolute;inset:54px;border-radius:50%;background:var(--card);border:2px solid var(--bdr);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.toast{position:fixed;top:58px;left:50%;transform:translateX(-50%);background:#1f2333;border:1px solid var(--bdr);padding:9px 14px;border-radius:12px;font-size:12.5px;font-weight:600;z-index:40;max-width:90%;box-shadow:0 10px 25px rgba(0,0,0,.5);display:none}
+.toast.on{display:block}
+.box{background:var(--card);border:1px solid var(--bdr);border-radius:16px;padding:12px;margin-bottom:10px}
+.mut{color:var(--mut);font-size:12px}
+.kv{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:12.5px}.kv:last-child{border:none}
+.sel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-height:210px;overflow-y:auto;margin-top:8px}
+.sel-grid .nft.pk{outline:2.5px solid var(--acc2);outline-offset:-2px}
+.stat4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.stat4>div{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:10px}
+.stat4 b{font:700 15px/1.2 system-ui,sans-serif;display:block;margin-top:3px}
+.empty{text-align:center;padding:34px 16px;color:var(--mut)}
+.sb-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 11px;border-radius:13px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.45);margin-bottom:10px;font-size:12px}
+.sb-bar b{color:#fbbf24}
+.sb-sel{outline:2.5px solid #fbbf24;outline-offset:-2px}
+.cd-num{position:absolute;right:5px;top:5px;padding:1.5px 5px;border-radius:5px;font:700 8.5px/1.2 ui-monospace,monospace;letter-spacing:.2px;background:rgba(0,0,0,.78);color:#fde68a;border:1px solid rgba(251,191,36,.45);pointer-events:none;z-index:2}
+.cd-num.vip{background:linear-gradient(90deg,rgba(245,158,11,.92),rgba(236,72,153,.92));color:#fff;border-color:#fff;box-shadow:0 0 8px rgba(245,158,11,.6)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="logo">NFT Кейсы</div>
+    <button class="ibtn" id="btnDaily" title="Ежедневный бонус">🎁</button>
+    <button class="ibtn" id="btnHist" title="История">🕒</button>
+    <div class="bal"><i>Ш</i><span id="bal">0</span><button id="btnTopup" style="margin-left:4px;color:var(--acc2);font-weight:800">+</button></div>
+  </header>
+  <main class="main">
+    <section class="tab on" id="t-cases">
+      <div id="sbBanner"></div>
+      <div id="casesHeader"><h2 class="h2">Коллекции</h2></div>
+      <div id="casesBody"></div>
+    </section>
+    <section class="tab" id="t-upg">
+      <h2 class="h2">Колесо апгрейда</h2>
+      <div class="box">
+        <div class="wheel-box">
+          <div class="ptr"></div>
+          <div class="wheel" id="wheel"></div>
+          <div class="wheel-mid"><span class="mut">Шанс</span><b id="upgPct" style="font:800 20px/1.1 system-ui,sans-serif">0%</b><span class="mut" id="upgVal">0 ШУМ</span></div>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <button class="btn sec grow" id="btnPickTg">🎯 Выбрать цель</button>
+          <button class="btn grow" id="btnSpinUpg" disabled>Крутить</button>
+        </div>
+        <div id="tgBox" style="margin-top:8px"></div>
+      </div>
+      <div class="box">
+        <div class="row"><b style="font-size:13px">Ставка из инвентаря</b><span class="mut" style="margin-left:auto" id="selCnt">0 / 20</span></div>
+        <div class="sel-grid" id="upgInv"></div>
+        <div class="row" style="margin-top:8px">
+          <input class="inp" id="upgStake" type="number" min="0" placeholder="Добавить ШУМ к шансу (необяз.)">
+        </div>
+      </div>
+    </section>
+    <section class="tab" id="t-swap">
+      <h2 class="h2">Обмен NFT</h2>
+      <div class="box"><p class="mut">Выбери любую NFT из инвентаря — получишь случайную другую NFT <b>той же редкости и коллекции</b> с новым фоном и узором. Стоимость: <b>40 ШУМ</b>.</p></div>
+      <div class="grid" id="swapGrid"></div>
+    </section>
+    <section class="tab" id="t-inv">
+      <div class="row" style="margin-bottom:8px"><h2 class="h2" style="margin:0">Инвентарь</h2><span class="mut" style="margin-left:auto" id="invCnt">0</span></div>
+      <div class="chips" id="invFlt"></div>
+      <div id="trBox"></div>
+      <div class="grid" id="invGrid"></div>
+    </section>
+    <section class="tab" id="t-adm">
+      <h2 class="h2">Админ-панель</h2>
+      <div class="stat4" id="admStat"></div>
+      <div class="box">
+        <b style="font-size:13px">Курсы пополнения и удача</b>
+        <div class="row" style="margin-top:8px"><span class="mut" style="width:90px">1 ⭐ = ШУМ</span><input class="inp" id="rStars" type="number"></div>
+        <div class="row" style="margin-top:6px"><span class="mut" style="width:90px">1 GRAM = ШУМ</span><input class="inp" id="rGram" type="number"></div>
+        <div class="row" style="margin-top:6px"><span class="mut" style="width:90px">1 USDT = ШУМ</span><input class="inp" id="rUsdt" type="number"></div>
+        <div class="row" style="margin-top:6px"><span class="mut" style="width:90px">Множ. апгр.</span><input class="inp" id="rMult" type="number" step="0.1"></div>
+        <button class="btn sm ok" style="margin-top:8px;width:100%" id="btnSaveSet">Сохранить настройки</button>
+      </div>
+      <div class="box">
+        <b style="font-size:13px">Игрок</b>
+        <div class="row" style="margin-top:8px"><input class="inp" id="admQ" placeholder="@username или Telegram ID"><button class="btn sm" id="btnFind">Найти</button></div>
+        <div id="admUser" style="margin-top:8px"></div>
+      </div>
+      <div class="box">
+        <b style="font-size:13px">Заявки на вывод NFT</b>
+        <div id="admWd" style="margin-top:8px"></div>
+      </div>
+    </section>
+  </main>
+  <nav class="nav">
+    <button class="on" data-t="cases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg>Кейсы</button>
+    <button data-t="upg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Апгрейд</button>
+    <button data-t="swap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10l-4 4 4 4M3 14h14M17 14l4-4-4-4M21 10H7"/></svg>Обмен</button>
+    <button data-t="inv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Инвентарь</button>
+    <button data-t="adm" id="navAdm" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>Админка</button>
+  </nav>
+</div>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const API = ['https:', '', 'znnbtgshhvhcuzuvzmyf.supabase.co', 'functions', 'v1', 'api'].join('/');
+const ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpubmJ0Z3NoaHZoY3V6dXZ6bXlmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI2ODcxODksImV4cCI6MjA4ODI2MzE4OX0.8q4wZ-L080hS6iT1B4aS7j-n3J_8vG4B5xH2pL9cK1M';
+const getInit = () => (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) || '';
+if (window.Telegram && window.Telegram.WebApp) { window.Telegram.WebApp.ready(); window.Telegram.WebApp.expand(); }
+
+const RNAME = 'Обычный,Редкий,Эпический,Легенда'.split(',');
+const SELL = '40,120,600,10000'.split(',').map(Number);
+const SER = [
+  ['cat', 'Котики'], ['perf', 'Парфюм'], ['skull', 'Черепа'], ['avo', 'Авокадо'],
+  ['tv', 'Телевизоры'], ['book', 'Книги'], ['hour', 'Песочные часы'],
+  ['card', 'Карты'], ['bomb', 'Бомбы'], ['usb', 'Флешки'],
+  ['cookie', 'Пряники 2027'], ['hat', 'Новогодние шапки'], ['snowman', 'Снеговики'],
+  ['globe', 'Снежные шары'], ['cal', 'Календари 2027'], ['custom', 'От автора']
+];
+
+const w = x => x.split(' ');
+const POOL = new Array();
+const add = (s, f, m) => {
+  const path = /\.(svg|webp|gif|png)$/i.test(f) ? `models/${f}` : `models/${f}.svg`;
+  POOL.push({ s, f: path, r: Math.min(3, m) });
+};
+
+add('cat', 'cats/cat', 0); w('sulfur bw gold ruby emerald sapphire neon cyber lavender ice fire blood space sepia').forEach(c => add('cat', 'cats/cat_' + c, 0));
+add('perf', 'perfume/perfume', 0); w('gold bw sulfur lavender aqua emerald ruby peach neon sapphire mint cherry amber violet').forEach(c => add('perf', 'perfume/perfume_' + c, 0));
+const heads = ['']; ['crown', 'hat', 'cap', 'beanie'].forEach(h => w('gold black ruby cyan').forEach(c => heads.push(h + '_' + c)));
+w('orig gold sulfur bw ruby blood emerald mint neon cyber ice sapphire fire sepia space').forEach(k => [0, 1].forEach(cr => heads.forEach(h => [0, 1].forEach(ci => add('skull', `skulls/skull_${k}${cr ? '_crack' : ''}${h ? '_' + h : ''}${ci ? '_cigar' : ''}`, cr + (h ? 1 : 0) + ci)))));
+const gears = ['']; ['shades', 'eyepatch', 'horns', 'bandana'].forEach(g => w('crimson gold obsidian cyber').forEach(c => gears.push(g + '_' + c)));
+w('orig gold sulfur bw emerald mint mango ice ruby').forEach(k => { add('avo', `avocado/avocado_${k}_scared`, 1); gears.forEach(g => [0, 1].forEach(d => add('avo', `avocado/avocado_${k}${g ? '_' + g : ''}${d ? '_dualspears' : ''}`, (g ? 1 : 0) + d))); });
+w('wood ruby sulfur bw gold teal mint neon space').forEach(k => w('noise testcard eye heart off').forEach(s => ['', 'tape', 'dish', 'sparks'].forEach(a => [0, 1].forEach(b => add('tv', `tv/tv_${k}_${s}${a ? '_' + a : ''}${b ? '_broken' : ''}`, (a ? 1 : 0) + b)))));
+w('dark crimson sulfur bw gold pink emerald sapphire space').forEach(k => w('tasks law death love magic').forEach(t => ['', 'bookmark', 'corners'].forEach(e => [0, 1].forEach(g => add('book', `books/book_${k}_${t}${e ? '_' + e : ''}${g ? '_glow' : ''}`, (e ? 1 : 0) + g)))));
+
+const NY_VAR = [['orig', 0], ['bw', 0], ['sepia', 0], ['sulfur', 0], ['emerald', 1], ['lavender', 1], ['sapphire', 1], ['ice', 1], ['ruby', 1], ['fire', 2], ['cyber', 2], ['neon', 2], ['blood', 2], ['gold', 3], ['space', 3]];
+NY_VAR.forEach(([k, r]) => add('hour', `hourglasses/hourglass_${k}.svg`, r));
+[['slate', 0], ['cobalt', 0], ['emerald', 0], ['crimson', 0], ['cyber', 1], ['sunset', 1], ['ocean', 1], ['amethyst', 2], ['aurora', 2], ['obsidian', 3], ['sakura', 3]].forEach(([c, r]) => add('card', 'cards/card_' + c, r));
+[['sand', 0], ['obsidian', 0], ['olive', 0], ['cobalt', 0], ['crimson', 1], ['emerald', 1], ['violet', 1], ['orange', 1], ['cyberpunk', 2], ['gold', 2]]
+  .forEach(([k, r]) => ['40s', '2027', 'hack', 'shum'].forEach(tm => add('bomb', `bombs/bomb_${k}_${tm}`, r)));
+['bw', 'orange', 'pink'].forEach(b => add('bomb', 'bombs/bomb_legend_bear_' + b, 3));
+[['obsidian', 0], ['titanium', 0], ['stealth', 0], ['cyber', 1], ['neon', 1], ['ruby', 1], ['cyberpunk', 2], ['toxic', 2], ['gold', 3], ['holo', 3]]
+  .forEach(([k, r]) => ['plain', 'badusb', 'virus', 'shum', 'killer'].forEach(v => add('usb', `usb/usb_${k}_${v}`, r)));
+
+const CK_COLS = w('ginger vanilla peach pistachio snow marshmallow lavender strawberry ruby turquoise graphite sunset aurora cotton berry frost cyberpunk rainbow holo');
+const CK_BOWS = w('pink red mint gold violet');
+['classic', 'scarf'].forEach((type, ti) => {
+  CK_COLS.forEach(col => {
+    CK_BOWS.forEach(bow => {
+      const r = col === 'snow' ? (ti === 1 ? 3 : 2) : 0;
+      add('cookie', `cookies/${type}_${col}_${bow}.gif`, r);
+    });
+  });
+});
+
+const HATS_ALL = w('aurora baby blkblue blkcor blklime blkmint blkpink blkred blkvio blue burg candy cocoa cran cream crystal dusk elfy gold ink lemon lilac mint mintblk mintcr mocha navy neonblue neoncor neoncy neonlav neonlime neonmint neonor neonpink neonrose neonvio peach pist pistcr polar rain sakura sunrise tang turq whblk whblue whlav whmint whpink whred');
+const HATS_RARE = new Set(w('baby blkcor blkvio burg dusk mintblk mintcr sakura whblk whpink'));
+HATS_ALL.forEach(h => add('hat', `hats/${h}.webp`, HATS_RARE.has(h) ? 2 : 0));
+
+NY_VAR.forEach(([k, r]) => {
+  add('snowman', `snowmen/snowman_${k}.svg`, r);
+  add('globe', `snowglobes/snowglobe_${k}.svg`, r);
+  add('cal', `calendars/calendar_${k}.svg`, r);
+});
+NY_VAR.forEach(([k, r]) => add('custom', `custom/snegovik/custom_gift_${k}.svg`, r));
+
+const DIR_MAP = {
+  cat: 'cats', perfume: 'perfume', skull: 'skulls', avocado: 'avocado',
+  tv: 'tv', book: 'books', hourglass: 'hourglasses', card: 'cards', bomb: 'bombs', usb: 'usb',
+  snowman: 'snowmen', snowglobe: 'snowglobes', calendar: 'calendars'
+};
+const fixPath = raw => {
+  const s = String(raw || '');
+  const [p, tag] = s.split('#');
+  const m = /^models\/([a-z]+)(_[^/]+)?\.(svg|webp|gif|png)$/i.exec(p);
+  if (m && DIR_MAP[m[1]]) {
+    const fixed = `models/${DIR_MAP[m[1]]}/${m[1]}${m[2] || ''}.${m[3]}`;
+    return tag ? `${fixed}#${tag}` : fixed;
+  }
+  return s;
+};
+
+const BG = ['Amethyst', 'Antique Bronze', 'black', 'Burgundy', 'Deep Teal', 'Dusty Rose', 'Emerald', 'Lavender Haze', 'Midnight Blue', 'Muted Gold', 'Olive Moss', 'Pearl White', 'Sage Mint', 'Sandstone', 'Sapphire', 'Slate Blue', 'Steel Gray', 'Terracotta'].map(n => `backgrounds/${n}.png`);
+const PT = Array.from({ length: 25 }, (_, i) => `patterns/icon${i + 1}.svg`);
+const baseF = f => fixPath(String(f || '')).split('#')[0];
+const isRaster = f => /\.(gif|webp|png)$/i.test(baseF(f));
+const colOf = s => ['card', 'bomb', 'usb'].includes(s) ? 1 : ['cookie', 'hat', 'snowman', 'globe', 'cal'].includes(s) ? 2 : ['custom'].includes(s) ? 3 : 0;
+const cardNum = f => { const m = /#(\d+)/.exec(String(f || '')); return m ? m[1] : ''; };
+const fmtNum = n => n.length === 11 ? `+${n.slice(0, 3)} ${n.slice(3, 7)} ${n.slice(7)}` : n;
+const isUp = f => /#\d*u$/.test(String(f || ''));
+const hf = f => { let h = 0; for (const c of baseF(f)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 50; };
+const val = (f, r) => Math.round(SELL[r] * (1 + hf(baseF(f)) / 100));
+const enhCost = (f, r) => Math.max(100, Math.round(val(f, r) * 0.5));
+const PACKS = [
+  { id: 'bomb', n: 'Бомж-пакет', c: 0, fl: i => i.r == 0, price: 20, a: '#64748b', b: '#1e293b', prev: 'cats/cat.svg', bg: 16, pt: 1 },
+  { id: 'start', n: 'Стартовый', c: 0, price: 40, a: '#3b82f6', b: '#172554', prev: 'perfume/perfume_aqua.svg', bg: 14, pt: 2 },
+  { id: 'cat', n: 'Котики', c: 0, sr: ['cat'], price: 50, a: '#f472b6', b: '#3b0764', prev: 'cats/cat_ruby.svg', bg: 5, pt: 3 },
+  { id: 'perfume', n: 'Парфюм', c: 0, sr: ['perf'], price: 50, a: '#c084fc', b: '#2e1065', prev: 'perfume/perfume_lavender.svg', bg: 7, pt: 4 },
+  { id: 'skull', n: 'Черепа', c: 0, sr: ['skull'], price: 75, a: '#ef4444', b: '#450a0a', prev: 'skulls/skull_ruby_crown_gold.svg', bg: 3, pt: 6 },
+  { id: 'hour', n: 'Песочные часы', c: 0, sr: ['hour'], price: 85, a: '#f59e0b', b: '#291803', prev: 'hourglasses/hourglass_gold.svg', bg: 9, pt: 5 },
+  { id: 'book', n: 'Гримуары', c: 0, sr: ['book'], price: 90, a: '#a855f7', b: '#1e1b4b', prev: 'books/book_space_magic_glow.svg', bg: 0, pt: 7 },
+  { id: 'tv', n: 'Ретро ТВ', c: 0, sr: ['tv'], price: 100, a: '#22d3ee', b: '#083344', prev: 'tv/tv_neon_eye.svg', bg: 4, pt: 8 },
+  { id: 'mix', n: 'Большой Микс', c: 0, price: 110, a: '#10b981', b: '#064e3b', prev: 'skulls/skull_neon_cigar.svg', bg: 6, pt: 9 },
+  { id: 'avocado', n: 'Авокадо', c: 0, sr: ['avo'], price: 130, a: '#84cc16', b: '#1a2e05', prev: 'avocado/avocado_gold_shades_gold.svg', bg: 12, pt: 10 },
+  { id: 'neon', n: 'Неон и Кибер', c: 0, fl: i => /neon|cyber/.test(i.f), price: 180, a: '#06b6d4', b: '#1e1b4b', prev: 'cats/cat_cyber.svg', bg: 8, pt: 11 },
+  { id: 'gold', n: 'Золотая жила', c: 0, fl: i => i.f.includes('gold'), price: 300, a: '#eab308', b: '#422006', prev: 'perfume/perfume_gold.svg', bg: 9, pt: 12 },
+  { id: 'rare', n: 'Редкий шанс', c: 0, fl: i => i.r >= 1, price: 450, a: '#3b82f6', b: '#1e1b4b', prev: 'avocado/avocado_ice_horns_cyber.svg', bg: 14, pt: 14 },
+  { id: 'epic', n: 'Эпический', c: 0, fl: i => i.r >= 1, price: 1000, a: '#a855f7', b: '#3b0764', prev: 'tv/tv_space_heart_dish.svg', bg: 0, pt: 16 },
+  { id: 'legend', n: 'Легендарный', c: 0, fl: i => i.r >= 2, price: 2000, a: '#f59e0b', b: '#451a03', prev: 'skulls/skull_space_crack_crown_gold_cigar.svg', bg: 2, pt: 18 },
+  { id: 'mythic', n: 'Мифический', c: 0, fl: i => i.r == 3, price: 15000, a: '#ec4899', b: '#500724', prev: 'books/book_gold_love_bookmark_corners_glow.svg', bg: 11, pt: 20 },
+  { id: 'hack_start', n: 'Hack Старт', c: 1, price: 50, a: '#22d3ee', b: '#082f49', prev: 'usb/usb_cyber_virus.svg', bg: 8, pt: 13 },
+  { id: 'hack_usb', n: 'Флешки', c: 1, sr: ['usb'], price: 100, a: '#10b981', b: '#022c22', prev: 'usb/usb_toxic_killer.svg', bg: 6, pt: 15 },
+  { id: 'hack_bomb', n: 'Кибер-Бомбы', c: 1, sr: ['bomb'], price: 130, a: '#ef4444', b: '#450a0a', prev: 'bombs/bomb_cyberpunk_hack.svg', bg: 3, pt: 17 },
+  { id: 'hack_cards', n: 'Карты доступа', c: 1, sr: ['card'], price: 150, a: '#a855f7', b: '#2e1065', prev: 'cards/card_aurora.svg', bg: 0, pt: 19 },
+  { id: 'hack_elite', n: 'Hack Элит', c: 1, fl: i => i.r >= 1, price: 500, a: '#f59e0b', b: '#422006', prev: 'usb/usb_holo_shum.svg', bg: 2, pt: 21 },
+  { id: 'hack_myth', n: 'Hack Легенда', c: 1, fl: i => i.r == 3, price: 15000, a: '#f43f5e', b: '#4c0519', prev: 'cards/card_sakura.svg', bg: 11, pt: 23 },
+  { id: 'ny_mix', n: 'Новогодний Микс', c: 2, price: 60, a: '#38d4ff', b: '#0b2a45', prev: 'hats/aurora.webp', bg: 8, pt: 2 },
+  { id: 'ny_cookies', n: 'Пряники 2027', c: 2, sr: ['cookie'], price: 80, a: '#ff5ec4', b: '#2a0a1e', prev: 'cookies/scarf_holo_gold.gif', bg: 5, pt: 2 },
+  { id: 'ny_hats', n: 'Новогодние Шапки', c: 2, sr: ['hat'], price: 120, a: '#20d9a5', b: '#0a3a50', prev: 'hats/sakura.webp', bg: 4, pt: 2 },
+  { id: 'ny_winter', n: 'Снеговики и Шары', c: 2, sr: ['snowman', 'globe'], price: 150, a: '#60a5fa', b: '#0f172a', prev: 'snowglobes/snowglobe_cyber.svg', bg: 14, pt: 2 },
+  { id: 'ny_cal', n: 'Календари 2027', c: 2, sr: ['cal'], price: 160, a: '#f43f5e', b: '#2a0812', prev: 'calendars/calendar_gold.svg', bg: 3, pt: 2 },
+  { id: 'ny_elite', n: 'Зимний Элит', c: 2, fl: i => i.r >= 1, price: 500, a: '#ffb020', b: '#2a1200', prev: 'cookies/scarf_snow_gold.gif', bg: 2, pt: 2 },
+  { id: 'author_pack', n: 'Эксклюзив от автора', c: 3, sr: ['custom'], price: 250, a: '#ff4d6d', b: '#2a0818', prev: 'custom/snegovik/custom_gift_gold.svg', bg: 2, pt: 24 }
+];
+
+const COLS = [
+  { n: 'Бумажные NFT', c: 0, ca: '#a855f7', cb: '#1e1b4b', sub: 'Классика, черепа, авокадо и часы', arts: ['models/cats/cat_gold.svg', 'models/skulls/skull_ruby_crown_gold.svg', 'models/hourglasses/hourglass_gold.svg', 'models/avocado/avocado_neon.svg'] },
+  { n: 'Black SHUM Hack', c: 1, ca: '#22d3ee', cb: '#082f49', sub: 'Карты, кибер-бомбы и флешки', arts: ['models/cards/card_sakura.svg', 'models/bombs/bomb_legend_bear_pink.svg', 'models/usb/usb_holo_shum.svg', 'models/cards/card_aurora.svg'] },
+  { n: 'Новый год 2027', c: 2, ca: '#38d4ff', cb: '#0b2a45', ids: ['ny_mix', 'ny_cookies', 'ny_hats', 'ny_winter', 'ny_cal', 'ny_elite'], sub: 'Шапочки, пряники, снеговики и шары', arts: ['models/hats/aurora.webp', 'models/cookies/scarf_holo_gold.gif', 'models/snowglobes/snowglobe_gold.svg', 'models/snowmen/snowman_ice.svg'] },
+  { n: 'От автора', c: 3, ca: '#ff4d6d', cb: '#2a0818', ids: ['author_pack'], sub: 'Авторские лимитированные NFT', arts: ['models/custom/snegovik/custom_gift_gold.svg', 'models/custom/snegovik/custom_gift_space.svg', 'models/custom/snegovik/custom_gift_fire.svg', 'models/custom/snegovik/custom_gift_cyber.svg'] }
+];
+
+let ST = { bal: 0, role: 'user', inv: [], hist: [], tr: [], rates: { stars: 10, gram: 1000, usdt: 1000 }, jm: {} };
+let curCol = null, upgSel = new Set(), upgTg = null, invF = 'all', sbItem = null;
+const FILES = {};
+const absU = p => { try { return new URL(p, location.href).href; } catch { return p; } };
+const srcOf = p => { const b = baseF(p); return FILES[b] || absU(b); };
+
+function toast(m) {
+  const t = document.getElementById('toast'); t.textContent = m; t.classList.add('on');
+  clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2600);
+}
+
+async function api(a, body = {}) {
+  const r = await fetch(API, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'apikey': ANON, 'authorization': 'Bearer ' + ANON },
+    body: JSON.stringify({ initData: getInit(), a, ...body })
+  });
+  const j = await r.json();
+  if (!r.ok || j.err) throw new Error(j.err || 'Ошибка сети');
+  if (j.s) { ST = j.s; sync(); }
+  return j;
+}
+
+const nm = f => {
+  const file = baseF(f).split('/').pop() || '';
+  return file.replace(/\.(svg|webp|gif|png)$/i, '').replace(/^(custom_gift_|hourglass_|snowglobe_|snowman_|calendar_|card_|bomb_|usb_|skull_|avocado_|perfume_|book_|tv_|cat_)/, '').replace(/_/g, ' ');
+};
+
+const svgCache = {};
+async function svgUrl(u) {
+  const b = baseF(u);
+  if (svgCache[b]) return svgCache[b];
+  const txt = await (await fetch(srcOf(b))).text();
+  return (svgCache[b] = URL.createObjectURL(new Blob([txt], { type: 'image/svg+xml' })));
+}
+
+function lvOn(el) {
+  el.querySelectorAll('img.nm[data-u]').forEach(async img => {
+    const u = img.getAttribute('data-u');
+    img.removeAttribute('data-u');
+    if (isRaster(u)) { img.src = srcOf(u); return; }
+    try { img.src = await svgUrl(u); } catch { img.src = srcOf(u); }
+  });
+}
+
+function cardHtml(it, extra = '', fl = false) {
+  const f = fixPath(it.f), b = baseF(f), num = cardNum(f), up = isUp(f);
+  const imgAttr = fl ? `src="${isRaster(b) ? srcOf(b) : ''}" ${isRaster(b) ? '' : `data-u="${b}"`}` : `data-u="${b}"`;
+  return `<div class="nft r${it.r}${up ? ' up' : ''}">${it.bg ? `<img class="bg" src="${srcOf(it.bg)}">` : ''}${it.pt ? `<img class="pt" src="${srcOf(it.pt)}">` : ''}<img class="nm" ${imgAttr}>${num ? `<span class="cd-num${num === '22222222222' ? ' vip' : ''}">${fmtNum(num)}</span>` : ''}${extra}</div>`;
+}
+function sync() {
+  document.getElementById('bal').textContent = ST.bal.toLocaleString('ru');
+  document.getElementById('btnDaily').classList.toggle('dot', !ST.dl);
+  document.getElementById('navAdm').style.display = ST.role === 'root' ? 'flex' : 'none';
+  if (sbItem && !ST.inv.some(x => x.id === sbItem.id)) sbItem = null;
+  renderSb();
+  renderCases();
+  renderUpg();
+  renderSwap();
+  renderInv();
+}
+
+function renderSb() {
+  document.getElementById('sbBanner').innerHTML = sbItem ? `<div class="sb-bar"><span>Песочница: выбери любой кейс, чтобы крутить <b>${nm(sbItem.f)}</b></span><button class="btn sm sec" onclick="sbItem=null;sync()">Сброс</button></div>` : '';
+}
+
+function renderCases() {
+  const hd = document.getElementById('casesHeader'), bd = document.getElementById('casesBody');
+  if (curCol === null) {
+    hd.innerHTML = `<h2 class="h2">Коллекции</h2>`;
+    bd.className = 'cols';
+    const pos = ['top:6px;left:10px;width:62px;height:62px;transform:rotate(-10deg)', 'top:4px;right:10px;width:66px;height:66px;transform:rotate(10deg)', 'top:54px;left:36%;width:64px;height:64px;transform:rotate(-4deg)', 'top:46px;right:24px;width:54px;height:54px;transform:rotate(14deg)'];
+    bd.innerHTML = COLS.map(col => `
+      <button class="col" style="--ca:${col.ca};--cb:${col.cb}" onclick="curCol=${col.c};renderCases()">
+        <div class="col-art">${col.arts.map((a, idx) => `<div class="art" style="${pos[idx] || ''}"><img src="${srcOf(a)}"></div>`).join('')}</div>
+        <div class="col-cnt"><h3>${col.n}</h3><div class="sub">${col.sub}</div></div>
+      </button>`).join('');
+    return;
+  }
+  const col = COLS.find(x => x.c === curCol);
+  hd.innerHTML = `<button class="col-back" onclick="curCol=null;renderCases()">← Все коллекции</button><h2 class="h2">${col.n}</h2>`;
+  bd.className = 'grid';
+  const list = col.ids ? col.ids.map(id => PACKS.find(p => p.id === id)).filter(Boolean) : PACKS.filter(p => (p.c ?? 0) === curCol);
+  bd.innerHTML = list.map(p => `
+    <button class="pack" style="--pa:${p.a};--pb:${p.b}" onclick="openPack('${p.id}')">
+      <div class="ptop"><span class="tag">${p.sr ? p.sr.map(s => (SER.find(x => x[0] === s) || [, s])[1]).join(' + ') : 'Микс'}</span></div>
+      <div class="prev"><img src="${srcOf('models/' + p.prev)}"></div>
+      <div class="pbot">
+        <h3>${p.n}</h3>
+        <div class="price-pill">${sbItem ? '🎲 Песочница' : `${p.price.toLocaleString('ru')} ШУМ`}</div>
+      </div>
+    </button>`).join('');
+}
+
+async function openPack(id) {
+  const p = PACKS.find(x => x.id === id);
+  if (!p) return;
+  if (sbItem) {
+    const targetCol = p.c ?? 0;
+    const pool = POOL.filter(i => colOf(i.s) === targetCol && (p.sr ? p.sr.includes(i.s) : p.fl ? p.fl(i) : true));
+    const strip = Array.from({ length: 16 }, () => {
+      const x = pool[Math.random() * pool.length | 0] || POOL[0];
+      return { f: x.f, s: x.s, r: x.r, bg: BG[Math.random() * BG.length | 0], pt: PT[Math.random() * PT.length | 0] };
+    });
+    const winObj = { ...sbItem };
+    sbItem = null; sync();
+    spinModal(p, strip, winObj, true);
+    return;
+  }
+  try {
+    const j = await api('open', { pack: id });
+    const strip = (j.strip || []).slice(0, 16);
+    while (strip.length < 16) strip.push(j.nft);
+    spinModal(p, strip, j.nft, false);
+  } catch (e) { toast(e.message); }
+}
+
+function spinModal(p, strip, win, isSb) {
+  const WIN = 12;
+  strip[WIN] = win;
+  const sh = document.getElementById('sheet');
+  sh.innerHTML = `
+    <div class="row"><h2 class="h2" style="margin:0">${p.n}${isSb ? ' (Песочница)' : ''}</h2><button class="ibtn" style="margin-left:auto" onclick="closeM()">✕</button></div>
+    <div class="reel-wrap"><div class="reel" id="reel">${strip.map(x => cardHtml(x, '', true)).join('')}</div></div>
+    <div id="winBox" style="text-align:center;min-height:44px"><span class="mut">Открываем кейс...</span></div>`;
+  openM();
+  lvOn(sh);
+  const reel = document.getElementById('reel');
+  const step = 104;
+  const center = (reel.parentElement.clientWidth / 2) - 48;
+  const jitter = (Math.random() - 0.5) * 34;
+  const targetX = -(WIN * step - center + jitter);
+  reel.style.transform = 'translateX(0px)';
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    reel.style.transition = 'transform 3.2s cubic-bezier(.12,.82,.18,1)';
+    reel.style.transform = `translateX(${targetX}px)`;
+  }));
+  setTimeout(() => {
+    document.getElementById('winBox').innerHTML = `
+      <div style="font:700 15px/1.2 system-ui,sans-serif;color:var(--r${win.r})">${nm(win.f)}</div>
+      <div class="mut" style="margin:4px 0 10px">${RNAME[win.r]} · Оценка ${val(win.f, win.r)} ШУМ</div>
+      <div class="row">
+        <button class="btn sec grow" onclick="closeM()">В инвентарь</button>
+        ${!isSb ? `<button class="btn grow" onclick="closeM();openPack('${p.id}')">Ещё за ${p.price} ШУМ</button>` : ''}
+      </div>`;
+  }, 3300);
+}
+document.getElementById('rMult').value = j.mult;
+    document.getElementById('admWd').innerHTML = j.wd.map(w => `<div class="kv"><span>#${w.m} → ${w.addr}</span><div class="row"><button class="btn sm ok" onclick="admWd(${w.id},1)">✓</button><button class="btn sm bad" onclick="admWd(${w.id},0)">✕</button></div></div>`).join('') || 'Нет заявок';
+  } catch (e) { toast(e.message); }
+}
+
+document.getElementById('btnSaveSet').onclick = async () => {
+  try {
+    await api('a_set', {
+      rates: { stars: Number(document.getElementById('rStars').value), gram: Number(document.getElementById('rGram').value), usdt: Number(document.getElementById('rUsdt').value) },
+      mult: Number(document.getElementById('rMult').value)
+    });
+    toast('Сохранено');
+  } catch (e) { toast(e.message); }
+};
+document.getElementById('btnFind').onclick = async () => {
+  try {
+    const j = await api('a_find', { q: document.getElementById('admQ').value });
+    document.getElementById('admUser').innerHTML = j.u ? `<div class="kv"><span>ID ${j.u.telegram_id} (@${j.u.username || '-'})</span><b>${j.u.balance} ШУМ · ${j.n} NFT</b></div>
+      <div class="row" style="margin-top:6px"><input class="inp" id="admD" type="number" placeholder="+/- ШУМ"><button class="btn sm" onclick="admBal(${j.u.telegram_id})">Изменить</button></div>` : 'Не найден';
+  } catch (e) { toast(e.message); }
+};
+
+async function admBal(uid) {
+  try { await api('a_bal', { uid, d: Number(document.getElementById('admD').value) }); toast('Баланс обновлён'); document.getElementById('btnFind').click(); } catch (e) { toast(e.message); }
+}
+async function admWd(id, ok) {
+  try { await api('a_wd', { id, ok }); loadAdm(); } catch (e) { toast(e.message); }
+}
+function openM() { document.getElementById('modal').classList.add('on'); }
+function closeM() { document.getElementById('modal').classList.remove('on'); }
+document.getElementById('modal').onclick = e => { if (e.target === document.getElementById('modal')) closeM(); };
+
+setTimeout(() => { api('state').catch(e => { toast(e.message); sync(); }); }, 150);
+</script>
+</body>
+</html>
